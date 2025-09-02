@@ -1,0 +1,116 @@
+<html>
+
+<head>
+    <base href="/">
+    <title>AI Quiz Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <!-- Add KaTeX CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <!-- Add KaTeX JS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <!-- Add PDF.js for PDF support -->
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.9.179/build/pdf.min.js"></script>
+    <script>
+        window.pdfjsLib = window.pdfjsLib || {};
+        window.pdfjsLib.GlobalWorkerOptions = {
+            workerSrc: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.9.179/build/pdf.worker.min.js',
+        };
+    </script>
+
+    <!-- Add custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <div class="container">
+        <h1>AI Quiz Generator</h1>
+        <p class="attribution">Inspired by <a href="https://websim.ai/@OpankSuhud/ai-quiz-generator-3">@OpankSuhud</a>
+        </p>
+
+        <div class="input-section">
+            <input type="text" id="category" placeholder="Enter a category">
+            <select id="questionCount">
+                <option value="5">5 Questions</option>
+                <option value="10">10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+                <option value="25">25 Questions</option>
+                <option value="30">30 Questions</option>
+                <option value="40">40 Questions</option>
+                <option value="50">50 Questions</option>
+                <option value="60">60 Questions</option>
+            </select>
+
+            <div class="file-upload">
+                <div class="file-upload-header">
+                    Upload Context File (Optional)
+                </div>
+                <div class="file-upload-content">
+                    <div class="file-upload-buttons">
+                        <button class="upload-btn" onclick="triggerFileInput(event)">
+                            Choose File
+                        </button>
+                        <button class="remove-btn" onclick="removeFile(event)">
+                            Remove File
+                        </button>
+                    </div>
+                    <input type="file" id="contextFile" accept=".txt,.pdf,.doc,.docx">
+                    <p class="file-info">
+                        <svg class="file-info-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M13 9h5.5L13 3.5V9M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m9 16v-2H6v2h9m3-4v-2H6v2h12z" />
+                        </svg>
+                        <span>No file selected accepts *.pdf and *.txt</span>
+                    </p>
+                </div>
+            </div>
+
+            <button onclick="generateQuiz(event)">Generate Quiz</button>
+        </div>
+
+        <div class="loading">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Generating your quiz...</p>
+        </div>
+
+        <div class="quiz-section" id="quizSection">
+            <div class="quiz-controls">
+                <button class="return-btn" onclick="returnToMenu(event)">Return to Menu</button>
+                <button class="print-btn" onclick="downloadPDF(event)"><svg viewBox="0 0 24 24" width="16" height="16">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                    </svg> Download PDF</button>
+            </div>
+            <div id="questions"></div>
+            <button onclick="checkAnswers(event)" id="submitBtn">Submit Answers</button>
+            <div class="result" id="result"></div>
+        </div>
+
+        <div class="modal-overlay" id="confirmModal">
+            <div class="modal">
+                <h2>Return to Menu?</h2>
+                <p>Are you sure you want to return to the menu? Your current quiz progress will be lost.</p>
+                <div class="modal-buttons">
+                    <button class="cancel-btn" onclick="hideConfirmModal(event)">Cancel</button>
+                    <button onclick="confirmReturn(event)">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="categoryModal">
+            <div class="modal">
+                <h2>Missing Category</h2>
+                <p>Please enter a category before generating the quiz.</p>
+                <div class="modal-buttons">
+                    <button onclick="hideCategoryModal(event)">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add custom JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
